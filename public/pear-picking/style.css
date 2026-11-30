@@ -1,0 +1,28 @@
+:root{--bg:#f7f7fb;--card:#fff;--text:#1f1d2b;--muted:#5b5870;--accent:#4731D3;--line:#e6e4f0;--lime:#CBF281}
+html.dark{--bg:#13112a;--card:#1c1940;--text:#ecebf7;--muted:#b3afd3;--accent:#BAB2E7;--line:#2c2860}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(90deg,#4731D3 0%,#5F4FD8 32%,#8FAF9A 66%,#CBF281 100%);color:#fff}
+html.dark header{background:linear-gradient(90deg,#171043 0%,#1E1A52 48%,#211F0B 100%)}
+.bar{max-width:760px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar a.brand{color:#fff;text-shadow:0 1px 2px rgba(23,16,67,.35);font-weight:700;text-decoration:none;font-size:1.1rem}
+.controls{display:flex;gap:8px}
+.controls button{font:inherit;font-size:.85rem;font-weight:600;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 12px;cursor:pointer}
+.controls button[aria-pressed=true]{background:#fff;color:#4731D3}
+main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero img{width:128px;height:128px;border-radius:28px;image-rendering:pixelated;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+h1{margin:0;font-size:2rem;line-height:1.2}
+h2{font-size:1.15rem;margin:28px 0 6px}
+.sub{color:var(--muted);margin:4px 0 0}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600;font-size:.9rem;color:var(--muted)}
+ul{padding-left:1.2rem}
+nav.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-weight:600}
+footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.85rem}
+[data-lang]{display:none}
+html[lang=tr] [data-lang=tr],html[lang=en] [data-lang=en]{display:revert}
+html.dark .bar a.brand{color:var(--lime);text-shadow:none}
