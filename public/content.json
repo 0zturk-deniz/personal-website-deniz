@@ -66,6 +66,42 @@
           "links": { "live": "https://www.denizozturk.co/", "github": "https://github.com/0zturk-deniz/personal-website-deniz" }
         },
         {
+          "id": "pear-picking",
+          "title": "Pear Picking",
+          "subtitle": "Pixel-art mobile platformer for iOS & Android (Unity)",
+          "description": "A short, fairy-tale pixel platformer inspired by seasonal pear-picking work in the Netherlands: pick pears, fill your basket, and deal with whatever life puts in your way.",
+          "techStack": [
+            "Unity 6",
+            "C#",
+            "URP 2D",
+            "Input System",
+            "Python",
+            "Pillow"
+          ],
+          "features": [
+            "One-finger touch controls designed for portrait play: hold to walk, tap to step, swipe up to jump.",
+            "Story-driven levels with chasing side characters, ladders, a night level and a hidden secret level.",
+            "FaceTime and Makeup abilities, an inventory, and an animated pear-to-basket level finish.",
+            "All pixel art generated from code with a custom Python/Pillow pipeline, combined with my own hand-drawn sprites.",
+            "Bilingual (Turkish / English) based on device language; no ads, no purchases, no data collection."
+          ],
+          "challenges": [
+            "Moving from React / React Native into game development and learning Unity's component and physics model.",
+            "Making touch controls feel precise on small screens while keeping the game smooth on mid-range phones.",
+            "Building believable chase AI that follows the player across platforms, pits and ladders."
+          ],
+          "learnings": [
+            "Game architecture in Unity: singleton managers, coroutine-based events and editor tooling for level building.",
+            "Mobile performance habits: caching references, avoiding allocations in the update loop, physics in FixedUpdate.",
+            "Turning sketches into a consistent pixel-art style through a reproducible, code-driven asset pipeline."
+          ],
+          "screenshots": ["/screenshots/pear-picking/pearpicking_01_level1.png", "/screenshots/pear-picking/pearpicking_03_friends.png", "/screenshots/pear-picking/pearpicking_05_virus.png", "/screenshots/pear-picking/pearpicking_07_inventory.png", "/screenshots/pear-picking/pearpicking_08_night.png"],
+          "links": {
+            "live": "https://denizozturk.co/pear-picking/",
+            "github": "#"
+          }
+        },
+        {
           "id": "metis-archive",
           "title": "Metis Archive",
           "subtitle": "Semantic search archive for weekly agenda scans",
@@ -297,6 +333,42 @@
           ],
           "screenshots": [],
           "links": { "live": "#", "github": "https://github.com/0zturk-deniz/personal-website-deniz" }
+        },
+        {
+          "id": "pear-picking",
+          "title": "Pear Picking",
+          "subtitle": "iOS ve Android için piksel sanatlı mobil platform oyunu (Unity)",
+          "description": "Hollanda'daki mevsimlik armut işçiliğinden esinlenen, masalsı bir dünyada geçen kısa bir piksel platform oyunu: armut topla, sepetini doldur ve hayatın karşına çıkardıklarıyla baş et.",
+          "techStack": [
+            "Unity 6",
+            "C#",
+            "URP 2D",
+            "Input System",
+            "Python",
+            "Pillow"
+          ],
+          "features": [
+            "Dikey ekrana özel tek parmak dokunmatik kontroller: basılı tutarak yürü, dokunarak adım at, yukarı kaydırarak zıpla.",
+            "Kovalayan yan karakterler, merdivenler, gece bölümü ve gizli bir bölümle hikâyeli bölümler.",
+            "FaceTime ve Makyaj yetenekleri, envanter ve armutların sepete uçtuğu animasyonlu bölüm sonu.",
+            "Tüm piksel sanat, özel bir Python/Pillow hattıyla koddan üretiliyor; kendi elle çizdiğim görsellerle birleşiyor.",
+            "Cihaz diline göre iki dilli (Türkçe / İngilizce); reklam yok, satın alma yok, veri toplama yok."
+          ],
+          "challenges": [
+            "React / React Native'den oyun geliştirmeye geçmek ve Unity'nin bileşen ve fizik modelini öğrenmek.",
+            "Dokunmatik kontrolleri küçük ekranlarda hassas hissettirirken oyunu orta seviye telefonlarda akıcı tutmak.",
+            "Oyuncuyu platformlar, çukurlar ve merdivenler boyunca takip eden inandırıcı bir kovalama yapay zekâsı kurmak."
+          ],
+          "learnings": [
+            "Unity'de oyun mimarisi: singleton yöneticiler, coroutine tabanlı olaylar ve bölüm kurmak için editör araçları.",
+            "Mobil performans alışkanlıkları: referansları önbelleğe almak, güncelleme döngüsünde bellek ayırmamak, fiziği FixedUpdate'te yapmak.",
+            "Eskizleri, tekrarlanabilir ve koda dayalı bir görsel hattıyla tutarlı bir piksel sanat stiline dönüştürmek."
+          ],
+          "screenshots": ["/screenshots/pear-picking/pearpicking_01_level1.png", "/screenshots/pear-picking/pearpicking_03_friends.png", "/screenshots/pear-picking/pearpicking_05_virus.png", "/screenshots/pear-picking/pearpicking_07_inventory.png", "/screenshots/pear-picking/pearpicking_08_night.png"],
+          "links": {
+            "live": "https://denizozturk.co/pear-picking/",
+            "github": "#"
+          }
         },
         {
           "id": "metis-archive",
