@@ -9,7 +9,8 @@ const landingPadY =
 export default function Landing({ content }) {
   return (
     <section
-      className="relative h-max font-inter bg-[#4731D3] dark:bg-[#171043] md:bg-[linear-gradient(to_right,_#4731D3_0%,_#4731D3_70%,_#CBF281_70%,_#CBF281_100%)] md:dark:bg-[linear-gradient(to_right,_#171043_0%,_#171043_70%,_#211F0B_70%,_#211F0B_100%)]"
+      data-flow="landing"
+      className="relative h-max font-inter"
     >
       <Container>
         <div className={`relative ${landingPadY}`}>
@@ -54,7 +55,7 @@ export default function Landing({ content }) {
         </div>
       </Container>
 
-      {/* Desktop: photo center on viewport 70% line (matches gradient); independent of text length */}
+      {/* Desktop: photo centred on the 70% line (sits over the lime blob); independent of text length */}
       <div
         className="pointer-events-none absolute left-[70%] z-20 hidden -translate-x-1/2 md:block md:bottom-[calc(10rem+var(--site-header-height)/2)]"
       >

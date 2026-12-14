@@ -3,7 +3,7 @@ import Container from "./Container";
 
 export default function Profile({ content, language = "en" }) {
   return (
-    <section className="dark:bg-[#171043] h-max bg-[#4731D3] py-20 font-inter">
+    <section data-flow="profile" className="h-max py-20 font-inter">
       <Container>
         <div className="flex flex-col">
           <h1 className="text-4xl sm:text-5xl font-semibold text-[#CBF281] mb-10">

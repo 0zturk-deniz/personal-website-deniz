@@ -6,17 +6,15 @@ const CV_PATH = `${import.meta.env.BASE_URL}cv.pdf`;
 
 export default function Footer({ content }) {
   const iconLinkClass =
-    "inline-flex items-center justify-center rounded-full p-4 text-[#171043] transition-colors " +
-    "hover:bg-[#171043]/10 hover:text-[#4731D3] " +
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171043] " +
-    "dark:text-[#BAB2E7] dark:hover:bg-white/10 dark:hover:text-white " +
-    "dark:focus-visible:outline-[#BAB2E7]";
+    "inline-flex items-center justify-center rounded-full p-4 text-white transition-colors " +
+    "hover:bg-white/10 hover:text-[#CBF281] " +
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CBF281]";
 
   return (
     <>
-      <section className="font-inter text-center py-20 bg-[#CBF281] dark:bg-[#252128]">
+      <section data-flow="contact" className="font-inter text-center py-20">
         <Container>
-          <p className="text-2xl font-light leading-snug text-[#171043]/90 dark:text-[#E5E7EB] max-w-2xl mx-auto">
+          <p className="text-2xl font-light leading-snug text-white/90 max-w-2xl mx-auto">
             {content.desc}
           </p>
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 mt-12">
@@ -40,7 +38,7 @@ export default function Footer({ content }) {
         </Container>
       </section>
 
-      <footer className="font-inter text-center py-6 bg-[#4731D3] text-sm text-white dark:bg-[#171043] dark:text-[#D1D5DB]">
+      <footer data-flow="bar" className="font-inter text-center py-6 text-sm text-white/80">
         <Container>
           <p>
             ©2026 · Created with VSCode and developed with Cursor, by Deniz

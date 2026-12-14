@@ -8,7 +8,7 @@ export default function Header({
   content,
 }) {
   return (
-    <header className="relative z-20 overflow-hidden border-b border-white/20 font-inter shadow-[0_14px_44px_-12px_rgba(23,16,67,0.42)] ring-1 ring-inset ring-white/10 dark:border-white/10 dark:shadow-[0_16px_48px_-10px_rgba(0,0,0,0.65)] dark:ring-white/5 bg-[linear-gradient(90deg,#4731D3_0%,#5F4FD8_32%,#8FAF9A_66%,#CBF281_100%)] dark:bg-[linear-gradient(90deg,#171043_0%,#1E1A52_48%,#211F0B_100%)] before:pointer-events-none before:absolute before:inset-0 before:bg-gradient-to-b before:from-white/[0.2] before:to-transparent dark:before:from-white/[0.08]">
+    <header className="relative z-20 font-inter">
       <Container className="relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 py-12">
           <p className="font-semibold text-2xl md:text-3xl text-[#CBF281]">
@@ -37,7 +37,7 @@ export default function Header({
 
               <p
                 className={`font-semibold text-sm ${
-                  darkMode ? "text-[#D9D9D9]" : "text-[#4731D3]"
+                  darkMode ? "text-[#D9D9D9]" : "text-white"
                 }`}
               >
                 {darkMode ? content.modeAlt : content.mode}

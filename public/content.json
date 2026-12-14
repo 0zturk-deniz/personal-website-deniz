@@ -6,8 +6,8 @@
       "modeAlt": "LIGHT MODE"
     },
     "landing": {
-      "title": "I am a fullstack \n Web and Mobile Developer...",
-      "desc": "...who likes to leverage AI tools to rapidly transform ideas into solid, scalable, and user-centered digital products.."
+      "title": "I am an \n Embedded Software Developer...",
+      "desc": "...with a full-stack web & mobile background, driven by curiosity and AI tools to write code that brings chips, displays and sensors to life."
     },
     "profile": {
       "title": "Profile",
@@ -43,6 +43,33 @@
         "screenshots": "Screenshots"
       },
       "items": [
+        {
+          "id": "pear-pixel",
+          "title": "Pear Pixel",
+          "subtitle": "Pixel-art smart wall display (ESP32-S3) with a companion mobile app",
+          "description": "A 7\" touch display for my wall that turns the time, weather, photos and the music I'm playing into living pixel art. I built it to make a product I'd actually enjoy looking at every day, and as my way into the world of chips and embedded programming.",
+          "techStack": ["ESP32-S3", "C++ (Arduino)", "LovyanGFX", "React Native", "Expo", "Kotlin", "Python", "Pixelorama"],
+          "features": [
+            "Pixel-art room scene where light and shadows follow the time of day and the view through the window follows the real weather.",
+            "Four modes: room dashboard, full-screen clock, photo frame gallery and a music screen with album cover and a Winamp-style spectrum.",
+            "Photos uploaded from the phone are converted to pixel art on the device itself.",
+            "Wi-Fi setup through a captive portal with an on-screen QR code; local HTTP API and pearpixel.local (mDNS) for control.",
+            "Companion React Native / Expo app, with a native Android module (Kotlin) that sends the currently playing song from any music app.",
+            "Python tools that turn my hand-drawn Pixelorama artwork into firmware assets."
+          ],
+          "challenges": [
+            "Finding a suitable and affordable display module: I searched for a long time before settling on an ESP32-S3 board with a 7\" 800×480 touch panel.",
+            "Fixing glitches during display refresh: I ended up redrawing only the parts of the screen that change, in small strips with a limited number per frame, and carefully choosing what lives in internal RAM versus PSRAM.",
+            "Fitting animations, images and networking into a microcontroller's limited memory and processing time."
+          ],
+          "learnings": [
+            "Embedded fundamentals: RGB display buses and timing, touch over I2C, memory types (RAM, PSRAM, flash) and persistent storage.",
+            "Designing a device and its app together around a small local API.",
+            "Pixel art: drawing my own scenes and sprites and building a pipeline to bring them onto the hardware."
+          ],
+          "screenshots": [],
+          "links": { "live": "#", "github": "#" }
+        },
         {
           "id": "personal-site",
           "title": "Personal Website",
@@ -275,8 +302,8 @@
       "modeAlt": "AYDINLIK MOD"
     },
     "landing": {
-      "title": "Ben bir fullstack \n Web ve Mobil Developer'ım...",
-      "desc": "...ve AI araçlarını kullanarak fikirleri hızlıca sağlam, ölçeklenebilir ve kullanıcı odaklı dijital ürünlere dönüştürmeyi seviyorum."
+      "title": "Ben bir \n Embedded Software Developer'ım...",
+      "desc": "...web ve mobil geçmişimle, merakım ve AI araçlarının desteğiyle çipleri, ekranları ve sensörleri hayata geçiren kodlar yazıyorum."
     },
     "profile": {
       "title": "Profil",
@@ -312,6 +339,33 @@
         "screenshots": "Ekran görüntüleri"
       },
       "items": [
+        {
+          "id": "pear-pixel",
+          "title": "Pear Pixel",
+          "subtitle": "Mobil uygulamayla kontrol edilen piksel sanatlı akıllı duvar ekranı (ESP32-S3)",
+          "description": "Saati, hava durumunu, fotoğrafları ve dinlediğim müziği yaşayan piksel sanata dönüştüren, duvarım için 7\" dokunmatik bir ekran. Her gün bakmaktan keyif alacağım bir ürün yapmak ve bu sırada çipler ile gömülü programlama dünyasına adım atmak için geliştirdim.",
+          "techStack": ["ESP32-S3", "C++ (Arduino)", "LovyanGFX", "React Native", "Expo", "Kotlin", "Python", "Pixelorama"],
+          "features": [
+            "Işığı ve gölgeleri günün saatine, penceredeki manzarası gerçek hava durumuna göre değişen piksel sanatlı bir oda sahnesi.",
+            "Dört mod: oda panosu, tam ekran saat, fotoğraf çerçevesi galerisi ve albüm kapağı ile Winamp tarzı spektrumlu müzik ekranı.",
+            "Telefondan yüklenen fotoğraflar cihazın kendisinde piksel sanata dönüştürülüyor.",
+            "Ekranda QR kodlu captive portal ile Wi-Fi kurulumu; kontrol için yerel HTTP API ve pearpixel.local (mDNS).",
+            "React Native / Expo ile yazılmış eşlik eden mobil uygulama; herhangi bir müzik uygulamasında çalan şarkıyı gönderen yerel Android modülü (Kotlin).",
+            "Pixelorama'da elle çizdiğim görselleri firmware'e aktaran Python araçları."
+          ],
+          "challenges": [
+            "Uygun ve ucuz bir display modülü bulmak: Uzun süre aradıktan sonra 7\" 800×480 dokunmatik panelli bir ESP32-S3 kartında karar kıldım.",
+            "Ekran yenilenirken oluşan glitch'leri çözmek: Sonunda ekranın sadece değişen kısımlarını, her karede sınırlı sayıda küçük şerit halinde yeniden çizdim ve neyin dahili RAM'de, neyin PSRAM'de duracağını dikkatle seçtim.",
+            "Animasyonları, görselleri ve ağ işlerini bir mikrodenetleyicinin sınırlı belleğine ve işlem süresine sığdırmak."
+          ],
+          "learnings": [
+            "Gömülü sistem temelleri: RGB ekran veri yolu ve zamanlaması, I2C üzerinden dokunmatik, bellek türleri (RAM, PSRAM, flash) ve kalıcı depolama.",
+            "Bir cihazı ve uygulamasını küçük bir yerel API etrafında birlikte tasarlamak.",
+            "Piksel sanat: kendi sahnelerimi ve sprite'larımı çizmek ve bunları donanıma taşıyan bir akış kurmak."
+          ],
+          "screenshots": [],
+          "links": { "live": "#", "github": "#" }
+        },
         {
           "id": "personal-site",
           "title": "Kişisel Web Sitesi",

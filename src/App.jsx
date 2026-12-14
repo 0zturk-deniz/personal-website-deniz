@@ -1,6 +1,7 @@
 import "./App.css";
 import "./index.css";
 
+import OrbBackground from "./components/OrbBackground";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import Landing from "./components/Landing";
@@ -36,7 +37,9 @@ function App() {
   const langData = content[language] ?? content.en;
 
   return (
-    <div className={darkMode ? "dark" : ""}>
+    <div className={`relative isolate ${darkMode ? "dark" : ""}`}>
+      {/* One continuous background for the whole page: base colour + grainy colour orbs */}
+      <OrbBackground />
       <Header
         darkMode={darkMode}
         setDarkMode={setDarkMode}

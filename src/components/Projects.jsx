@@ -10,13 +10,13 @@ function isPlaceholderHref(href) {
 function ProjectLinkPill({ href, children, variant }) {
   const disabled = isPlaceholderHref(href);
   const primary =
-    "inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium bg-[#4731D3] text-white dark:bg-[#CBF281] dark:text-[#171043]";
+    "inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium bg-[#CBF281] text-[#171043]";
   const primaryInteractive =
-    "hover:bg-[#3A27B8] transition-colors dark:hover:bg-[#B0D86C]";
+    "hover:bg-[#B0D86C] transition-colors";
   const outline =
-    "inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium border border-[#D1D5DB] text-[#111827] dark:border-[#4B5563] dark:text-[#E5E7EB]";
+    "inline-flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium border border-white/40 text-white";
   const outlineInteractive =
-    "hover:bg-[#F9FAFB] transition-colors dark:hover:bg-[#111827]";
+    "hover:bg-white/10 transition-colors";
   const base = variant === "primary" ? primary : outline;
   const interactive =
     variant === "primary" ? primaryInteractive : outlineInteractive;
@@ -63,19 +63,19 @@ export default function Projects({ content }) {
     items.find((p) => p.id === activeProjectId) ?? items[0];
 
   return (
-    <section className="dark:bg-[#252128] bg-white w-full h-max py-20">
+    <section data-flow="projects" className="w-full h-max py-20">
       <Container>
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-4">
-            <h1 className="font-inter text-4xl sm:text-5xl font-semibold text-[#4731D3] dark:text-[#CBF281]">
+            <h1 className="font-inter text-4xl sm:text-5xl font-semibold text-[#CBF281]">
               {content.title}
             </h1>
-            <p className="font-inter text-base sm:text-lg text-[#555555] dark:text-[#E4E4E4] max-w-2xl">
+            <p className="font-inter text-base sm:text-lg text-white/80 max-w-2xl">
               {content.intro}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3 border-b border-[#E5E7EB] dark:border-[#3A3A3A] pb-4">
+          <div className="flex flex-wrap gap-3 border-b border-white/15 pb-4">
             {items.map((project) => {
               const isActive = project.id === activeProjectId;
               return (
@@ -86,8 +86,8 @@ export default function Projects({ content }) {
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors
                     ${
                       isActive
-                        ? "bg-[#4731D3] text-white dark:bg-[#CBF281] dark:text-[#171043]"
-                        : "bg-[#F3F4FF] text-[#4731D3] hover:bg-[#E0E3FF] dark:bg-[#2F2B3A] dark:text-[#E4E4E4] dark:hover:bg-[#3A3548]"
+                        ? "bg-[#CBF281] text-[#171043]"
+                        : "bg-white/10 text-white hover:bg-white/20"
                     }`}
                 >
                   {project.title}
@@ -100,30 +100,30 @@ export default function Projects({ content }) {
             <div className="space-y-4">
               <div className="space-y-2">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-semibold text-[#111827] dark:text-white">
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-white">
                     {activeProject.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-[#6B7280] dark:text-[#D1D5DB] mt-1">
+                  <p className="text-sm sm:text-base text-white/70 mt-1">
                     {activeProject.subtitle}
                   </p>
                 </div>
 
                 {activeProject.description ? (
-                  <p className="text-sm sm:text-base text-[#4B5563] dark:text-[#E5E7EB] leading-relaxed">
+                  <p className="text-sm sm:text-base text-white/85 leading-relaxed">
                     {activeProject.description}
                   </p>
                 ) : null}
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-[#9CA3AF] dark:text-[#9CA3AF] mb-2">
+                <h3 className="text-sm font-semibold uppercase tracking-wide text-white/60 mb-2">
                   {labels.techStack}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {(activeProject.techStack ?? []).map((tech) => (
                     <span
                       key={tech}
-                      className="inline-flex items-center rounded-full bg-[#EEF2FF] text-[#3730A3] px-3 py-1 text-xs font-medium dark:bg-[#1F2937] dark:text-[#E5E7EB]"
+                      className="inline-flex items-center rounded-full bg-white/10 text-white px-3 py-1 text-xs font-medium"
                     >
                       {tech}
                     </span>
@@ -132,10 +132,10 @@ export default function Projects({ content }) {
               </div>
 
               <div>
-                <h3 className="text-base font-semibold text-[#111827] dark:text-white mb-2">
+                <h3 className="text-base font-semibold text-white mb-2">
                   {labels.features}
                 </h3>
-                <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#374151] dark:text-[#E5E7EB]">
+                <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-white/85">
                   {(activeProject.features ?? []).map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -145,26 +145,26 @@ export default function Projects({ content }) {
 
             <div className="space-y-6">
               <div>
-                <h3 className="text-base font-semibold text-[#111827] dark:text-white mb-2">
+                <h3 className="text-base font-semibold text-white mb-2">
                   {labels.challenges}
                 </h3>
-                <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#374151] dark:text-[#E5E7EB]">
+                <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-white/85">
                   {(activeProject.challenges ?? []).map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
                 {activeProject.disclaimer ? (
-                  <p className="mt-3 text-xs sm:text-sm italic text-[#6B7280] dark:text-[#9CA3AF] leading-relaxed">
+                  <p className="mt-3 text-xs sm:text-sm italic text-white/60 leading-relaxed">
                     {activeProject.disclaimer}
                   </p>
                 ) : null}
               </div>
 
               <div>
-                <h3 className="text-base font-semibold text-[#111827] dark:text-white mb-2">
+                <h3 className="text-base font-semibold text-white mb-2">
                   {labels.learnings}
                 </h3>
-                <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-[#374151] dark:text-[#E5E7EB]">
+                <ul className="list-disc pl-5 space-y-1 text-sm sm:text-base text-white/85">
                   {(activeProject.learnings ?? []).map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -172,7 +172,7 @@ export default function Projects({ content }) {
               </div>
 
               <div>
-                <h3 className="text-base font-semibold text-[#111827] dark:text-white mb-2">
+                <h3 className="text-base font-semibold text-white mb-2">
                   {labels.links}
                 </h3>
                 <div className="flex flex-wrap gap-3">
@@ -195,15 +195,15 @@ export default function Projects({ content }) {
 
           {Array.isArray(activeProject.screenshots) &&
             activeProject.screenshots.length > 0 && (
-              <div className="w-full border-t border-[#E5E7EB] dark:border-[#3A3A3A] pt-8">
-                <h3 className="text-base font-semibold text-[#111827] dark:text-white mb-4">
+              <div className="w-full border-t border-white/15 pt-8">
+                <h3 className="text-base font-semibold text-white mb-4">
                   {labels.screenshots}
                 </h3>
                 <div className="flex flex-wrap gap-3 sm:gap-4 items-end justify-start">
                   {activeProject.screenshots.slice(0, 5).map((src) => (
                     <div
                       key={src}
-                      className="inline-flex max-w-full rounded-xl border border-[#E5E7EB] dark:border-[#374151] bg-[#F9FAFB] dark:bg-[#111827] overflow-hidden shadow-sm"
+                      className="inline-flex max-w-full rounded-xl border border-white/15 bg-white/5 overflow-hidden shadow-sm"
                     >
                       <img
                         src={src}
