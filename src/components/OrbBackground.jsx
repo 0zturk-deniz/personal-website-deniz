@@ -73,6 +73,19 @@ function orbBackground([core, inner, middle, ring, outer]) {
   ].join(", ");
 }
 
+/**
+ * Phones / tablets: same colours, but the softness comes from the gradient itself.
+ * A CSS blur this large needs hundreds of MB of layer memory at 3x pixel density,
+ * enough for mobile browsers to kill the page. Do not add `filter` or blend modes here.
+ */
+function softOrbBackground([core, inner, middle, ring, outer]) {
+  return [
+    `radial-gradient(26% 26% at 40% 38%, ${core}B3 0%, ${core}59 50%, ${transparent(core)} 100%)`,
+    `radial-gradient(38% 38% at 46% 44%, ${inner}B3 0%, ${inner}59 50%, ${transparent(inner)} 100%)`,
+    `radial-gradient(50% 50% at 50% 50%, ${middle} 0%, ${middle}E6 30%, ${ring}B3 55%, ${outer}4D 78%, ${transparent(outer)} 100%)`,
+  ].join(", ");
+}
+
 function measure(root) {
   const box = root.getBoundingClientRect();
   const sections = {};
@@ -80,7 +93,10 @@ function measure(root) {
     const r = el.getBoundingClientRect();
     sections[el.dataset.flow] = { top: r.top - box.top, bottom: r.bottom - box.top };
   });
-  return { w: box.width, h: box.height, mobile: window.innerWidth < MOBILE_BREAKPOINT, sections };
+  const mobile = window.innerWidth < MOBILE_BREAKPOINT;
+  // Also covers tablets and phones in landscape, which are wider than the breakpoint.
+  const lite = mobile || window.matchMedia("(pointer: coarse)").matches;
+  return { w: box.width, h: box.height, mobile, lite, sections };
 }
 
 function placeGiants({ w, h, sections }) {
@@ -144,6 +160,8 @@ export default function OrbBackground() {
   }, []);
 
   const ready = layout && layout.w > 0;
+  const lite = layout?.lite ?? true;
+  const background = lite ? softOrbBackground : orbBackground;
   const giants = ready ? placeGiants(layout) : [];
   const orbs = ready ? placeOrbs(layout) : [];
 
@@ -163,8 +181,8 @@ export default function OrbBackground() {
             height: g.size,
             left: g.left,
             top: g.top,
-            backgroundImage: orbBackground(g.palette),
-            filter: `blur(${Math.min(Math.round(g.size * BLUR), GIANT_MAX_BLUR)}px)`,
+            backgroundImage: background(g.palette),
+            ...(!lite && { filter: `blur(${Math.min(Math.round(g.size * BLUR), GIANT_MAX_BLUR)}px)` }),
           }}
         />
       ))}
@@ -177,13 +195,16 @@ export default function OrbBackground() {
             height: o.size,
             left: o.left,
             top: o.top,
-            backgroundImage: orbBackground(o.palette),
-            filter: `blur(${Math.round(o.size * BLUR)}px)`,
+            backgroundImage: background(o.palette),
+            ...(!lite && { filter: `blur(${Math.round(o.size * BLUR)}px)` }),
             ...(o.mobile && { opacity: 0.4 }),
           }}
         />
       ))}
-      <div className="absolute inset-0" style={{ backgroundImage: "var(--grain)", mixBlendMode: "overlay" }} />
+      <div
+        className="absolute inset-0"
+        style={{ backgroundImage: "var(--grain)", ...(lite ? { opacity: 0.15 } : { mixBlendMode: "overlay" }) }}
+      />
     </div>
   );
 }
