@@ -203,7 +203,7 @@ export default function OrbBackground() {
       ))}
       <div
         className="absolute inset-0"
-        style={{ backgroundImage: "var(--grain)", ...(lite ? { opacity: 0.15 } : { mixBlendMode: "overlay" }) }}
+        style={lite ? { backgroundImage: "var(--grain-soft)", opacity: 0.2 } : { backgroundImage: "var(--grain)", mixBlendMode: "overlay" }}
       />
     </div>
   );
