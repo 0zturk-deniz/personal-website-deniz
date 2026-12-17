@@ -20,6 +20,8 @@ h2{font-size:1.15rem;margin:28px 0 6px}
 a{color:var(--accent)}
 .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .badge{border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600;font-size:.9rem;color:var(--muted)}
+a.badge{background:var(--accent);border-color:var(--accent);color:var(--card);text-decoration:none}
+a.badge:hover{opacity:.88}
 ul{padding-left:1.2rem}
 nav.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font-weight:600}
 footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:.85rem}
