@@ -12,6 +12,24 @@
     en:{lang:"TÜRKÇE'YE GEÇ",toDark:'DARK MODE',toLight:'LIGHT MODE'},
     tr:{lang:'SWITCH TO ENGLISH',toDark:'KARANLIK MOD',toLight:'AYDINLIK MOD'}
   };
+  // Arka plandaki armutlar: [katman, x %, y %, boy (vmin), yalnızca geniş ekran]
+  // Golconda gibi dik ve çapraz ızgarada; boylar tüm yüzeye eşit dağılır, hiçbir köşe öne çıkmaz.
+  var pears=[
+    ['mid',6,9,15],['far',23,6,10,1],['near',39,11,20],['far',57,7,9,1],['mid',74,10,14],['far',91,6,10],
+    ['far',14,28,9],['near',31,32,19,1],['far',49,29,10],['mid',65,32,15,1],['far',82,28,9,1],['near',98,31,20],
+    ['near',5,51,20],['far',22,53,9,1],['mid',40,50,14,1],['near',57,53,19],['far',74,50,10,1],['mid',90,53,15,1],
+    ['far',14,73,10,1],['mid',31,71,15],['far',48,74,9,1],['mid',66,72,14,1],['near',82,74,20],['far',98,71,9,1],
+    ['mid',5,94,14,1],['near',22,92,19,1],['far',40,95,10],['mid',57,93,15],['far',74,95,9,1],['mid',91,94,14]
+  ];
+  function hang(){
+    var sky=document.querySelector('.backdrop');if(!sky)return;
+    pears.forEach(function(p){
+      var i=document.createElement('i');
+      i.className=p[0]+(p[4]?' wide':'');
+      i.style.left=p[1]+'%';i.style.top=p[2]+'%';i.style.setProperty('--s',p[3]);
+      sky.appendChild(i);
+    });
+  }
   function apply(){
     root.lang=lang;root.classList.toggle('dark',!!dark);
     var t=document.querySelector('[data-title-'+lang+']');
@@ -24,7 +42,7 @@
   }
   apply();
   document.addEventListener('DOMContentLoaded',function(){
-    apply();
+    hang();apply();
     document.getElementById('lang').addEventListener('click',function(){lang=lang==='tr'?'en':'tr';write('language',lang);apply()});
     document.getElementById('theme').addEventListener('click',function(){dark=!dark;write('darkMode',dark);apply()});
   });

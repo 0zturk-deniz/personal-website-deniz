@@ -1,7 +1,7 @@
 /* Ana sitenin tasarım dili: aynı zemin, gren, başlık ölçüleri ve renkler (src/index.css, Header.jsx). */
 :root{
-  /* Açık tema: zemin oyun ikonundaki gökyüzü mavisi, yazılar koyu */
-  --bg:#7CC8EE;--accent:#3A26B8;--text:#171043;--soft:rgb(23 16 67/.92);--muted:rgb(23 16 67/.82);--line:rgb(23 16 67/.18);--edge:rgb(23 16 67/.45);--hover:rgb(255 255 255/.3);
+  /* Açık tema: zemin oyun ikonundaki gökyüzü mavisi, yazılar ikondaki armudun kontur yeşili */
+  --bg:#7CC8EE;--accent:#2B2F14;--text:#2B2F14;--soft:rgb(43 47 20/.92);--muted:rgb(43 47 20/.82);--line:rgb(43 47 20/.18);--edge:rgb(43 47 20/.45);--hover:rgb(255 255 255/.3);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
   --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 0.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -13,11 +13,17 @@ a{color:var(--accent);text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 html[lang=tr] [data-lang=en],html[lang=en] [data-lang=tr]{display:none}
 
-/* Arka plan: ekrana sabit tek dev armut + gren. Armut önceden bulanıklaştırılmış bir görseldir;
-   büyük CSS blur'ları mobil tarayıcıyı çökerttiği için buraya filter ekleme. */
+/* Arka plan: Magritte'in Golconda'sı gibi gökte asılı armutlar + gren. Yerleri site.js'te.
+   Armutlar önceden bulanıklaştırılmış görsellerdir; büyük CSS blur'ları mobil tarayıcıyı
+   çökerttiği için buraya filter ekleme. */
 .backdrop{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
-.backdrop::before{content:"";position:absolute;top:50%;left:78%;height:118%;aspect-ratio:5/6;transform:translate(-50%,-50%);background:url(/pear-picking/pear-blur.webp) center/100% 100% no-repeat;opacity:.72}
-html.dark .backdrop::before{opacity:.5}
+.backdrop i{position:absolute;height:calc(var(--s)*1vmin);aspect-ratio:5/6;transform:translate(-50%,-50%);background:center/100% 100% no-repeat}
+.backdrop .near{background-image:url(/pear-picking/pear-near.webp);opacity:.66}
+.backdrop .mid{background-image:url(/pear-picking/pear-mid.webp);opacity:.6}
+.backdrop .far{background-image:url(/pear-picking/pear-far.webp);opacity:.5}
+html.dark .backdrop .near{opacity:.25}
+html.dark .backdrop .mid{opacity:.21}
+html.dark .backdrop .far{opacity:.18}
 .backdrop::after{content:"";position:absolute;inset:0;background-image:var(--grain);mix-blend-mode:overlay}
 
 .wrap{width:100%;max-width:80rem;margin:0 auto;padding-inline:1rem}
@@ -31,7 +37,7 @@ html.dark .backdrop::before{opacity:.5}
 html.dark #lang{color:#BAB2E7}
 .mode{display:flex;align-items:center;gap:.5rem;font-size:.875rem;line-height:1.25rem;font-weight:600}
 html.dark .mode{color:#D9D9D9}
-#theme{width:3.5rem;height:1.5rem;padding:.25rem;border-radius:999px;background:#4731D3;transition:background .3s ease-in-out}
+#theme{width:3.5rem;height:1.5rem;padding:.25rem;border-radius:999px;background:#2B2F14;transition:background .3s ease-in-out}
 #theme span{display:block;width:1rem;height:1rem;border-radius:50%;background:#FFE86E;box-shadow:0 4px 6px rgb(0 0 0/.15);transform:translateX(2rem);transition:transform .3s ease-in-out}
 html.dark #theme{background:#3A3A3A}
 html.dark #theme span{transform:none}
@@ -47,8 +53,8 @@ p{margin:0 0 1rem}
 .hero .intro{max-width:36rem;margin-inline:auto;color:var(--soft)}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:2rem}
 .badge{padding:.75rem 1.5rem;border:1px solid transparent;border-radius:.25rem}
-a.badge{background:#4731D3;color:#fff;text-decoration:none;transition:background .2s}
-a.badge:hover{background:#171043}
+a.badge{background:#2B2F14;color:#fff;text-decoration:none;transition:background .2s}
+a.badge:hover{background:#4A5122}
 html.dark a.badge{background:#252128;color:#fff;border-color:#fff}
 html.dark a.badge:hover{background:var(--accent);color:#171043;border-color:var(--accent)}
 span.badge{border-color:var(--edge);color:var(--soft)}
@@ -91,10 +97,16 @@ span.badge{border-color:var(--edge);color:var(--soft)}
   .badges{justify-content:flex-start}
   .shots{display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;overflow:visible}
 }
-/* Dar ekranda metin armudun üstüne biner: daha soluk ve kenara kaymış */
+/* Dar ekranda metin armutların üstüne biner: daha az ve daha soluk */
 @media (max-width:1023px),(max-aspect-ratio:5/4){
-  .backdrop::before{left:88%;height:88%;opacity:.42}
-  html.dark .backdrop::before{opacity:.34}
+  .backdrop .wide{display:none}
+  .backdrop i{height:calc(var(--s)*1.25vmin)}
+  .backdrop .near{opacity:.55}
+  .backdrop .mid{opacity:.5}
+  .backdrop .far{opacity:.4}
+  html.dark .backdrop .near{opacity:.2}
+  html.dark .backdrop .mid{opacity:.17}
+  html.dark .backdrop .far{opacity:.15}
 }
 /* Dokunmatik cihazlar: blend mode yok (bkz. OrbBackground.jsx) */
 @media (max-width:767px),(pointer:coarse){
